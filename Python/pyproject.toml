@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unrealmcp"
+version = "0.1.0"
+description = "Python MCP server for Unreal Editor 4.27 automation tools; talks to the UnrealMCP editor plugin over local TCP."
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.2.0",
+]
+
+[project.scripts]
+unrealmcp = "unrealmcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

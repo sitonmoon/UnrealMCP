@@ -1,0 +1,12 @@
+{
+	"mcpServers": {
+		"unrealmcp": {
+			"command": "python",
+			"args": ["-m", "unrealmcp"],
+			"cwd": "${workspaceFolder}/Plugins/UnrealMCP/Python",
+			"env": {
+				"PYTHONPATH": "${workspaceFolder}/Plugins/UnrealMCP/Python/src"
+			}
+		}
+	}
+}

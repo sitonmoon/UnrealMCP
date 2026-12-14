@@ -1,0 +1,137 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "IUnrealMCPHandler.h"
+
+class AActor;
+class UActorComponent;
+class ULevel;
+class UWorld;
+
+class FUnrealMCPLevelHandler : public IUnrealMCPHandler
+{
+public:
+	virtual FString GetNamespace() const override { return TEXT("level"); }
+	virtual FUnrealMCPResult Handle(const FString& Method, const TSharedPtr<FJsonObject>& Params) override;
+
+private:
+	FUnrealMCPResult HandleGetCurrent(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSearchActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSearchActorsByProperty(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetObject(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetProperty(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetProperties(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetTransform(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSpawnActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleDestroyActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListFunctions(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCallFunction(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCallFunctionMany(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSave(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleOpen(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCreate(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRenameActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetSelection(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetTransformReport(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCaptureActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCompareActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSelect(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleDuplicateActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAttachActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleDetachActor(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListComponents(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListSockets(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListMaterials(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAddComponent(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRemoveComponent(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleLoadStreaming(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleUnloadStreaming(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAddStreaming(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRemoveStreaming(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetCurrent(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleMoveActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetViewport(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetViewport(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleFocusActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetTransforms(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetPropertiesMany(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLevel(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListFolders(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSelectFolder(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGroupActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleUngroupActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSnapActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAlignActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleReplaceActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetWorldSettings(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetWorldSettings(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleBuildNavigation(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetNavigation(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleProjectNavigation(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleFindNavigationPath(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListLayers(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLayer(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAddActorsToLayer(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRemoveActorsFromLayer(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetTags(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSelectTag(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleDestroyActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetUndo(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleUndo(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRedo(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetSpline(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetSpline(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListFoliage(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAddFoliage(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRemoveFoliage(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleBuildLighting(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetLighting(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleTrace(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleTraceViewport(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetMesh(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetMaterial(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetCollision(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetCollision(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListLandscapes(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetLandscapeHeight(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLandscapeHeight(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListLandscapeLayers(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLandscapeLayer(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLandscapeGrass(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListHLOD(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleBuildHLOD(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRemoveHLOD(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSpawnVolume(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListLandscapeSplines(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleAddLandscapeSplinePoint(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetLandscapeSplinePoint(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListStreamingVolumes(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetStreamingVolumes(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetMobility(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetMobility(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetPivot(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetPivot(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleMergeMeshes(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleListBookmarks(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGotoBookmark(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSaveBookmark(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetFolder(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetWorldOrigin(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetWorldOrigin(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetPostProcess(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetPostProcess(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetLevelBounds(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleUpdateLevelBounds(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCapture(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSpawnActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetActors(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleGetSummary(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleBuildHLODAll(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleCancelNavigation(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSetComponentTransform(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleSelectComponents(const TSharedPtr<FJsonObject>& Params) const;
+	FUnrealMCPResult HandleRepointStreaming(const TSharedPtr<FJsonObject>& Params) const;
+};
